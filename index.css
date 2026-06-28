@@ -1,0 +1,113 @@
+/* =============================================
+   PINELLO.DEV — Global Styles
+   ============================================= */
+
+/* --- Google Fonts (also loaded in index.html for fast LCP) --- */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap');
+
+/* --- CSS Design Tokens --- */
+:root {
+  --color-bg:       #030305;
+  --color-teal:     #4fb7b3;
+  --color-mint:     #a8fbd3;
+  --color-periwinkle: #637ab9;
+  --color-green:    #25D366;
+  --font-body:      'Space Grotesk', sans-serif;
+  --font-heading:   'Syncopate', sans-serif;
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Base Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+}
+
+/* --- Custom Scrollbar (Webkit) --- */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #06070a;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-teal);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mint);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-teal) #06070a;
+}
+
+/* --- Marquee Fade Masks (item 10) --- */
+.marquee-wrap {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+/* --- Utility: hide scrollbar but keep scroll --- */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Selection colour --- */
+::selection {
+  background: var(--color-teal);
+  color: #000;
+}
+
+/* --- Focus visible outline --- */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+/* --- Smooth image rendering --- */
+img {
+  image-rendering: auto;
+}
+
+/* --- FAQ transition --- */
+.faq-content {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity  0.3s ease;
+}

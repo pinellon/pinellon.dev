@@ -1,0 +1,8 @@
+{
+  "name": "pinello.dev",
+  "description": "Página de vendas de websites de alta conversão, e-commerces e sistemas sob medida para empresas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
